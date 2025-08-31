@@ -1,6 +1,7 @@
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -14,24 +15,14 @@ public class App {
         Path inputPath = Paths.get("inputbefore.txt");
         Path outputPath = Paths.get("output.txt");
 
-        //reading file using a try-with-resources approach using a stream variable
-        try(Stream<String> stream = Files.lines(inputPath)){
-            
-            //streaming over text file conditionally using chain methods
+        //analyzing file to produce a line, word and char count
 
-            List<String> processedLines = stream.map(String::trim)// removing trails
-                                          .filter(line -> !line.isEmpty())//removing blanks
-                                          .map(String::toUpperCase)//convert to uppercase
-                                          .collect(Collectors.toList());//collecting results into a list 
+        try{
 
-            //Writing result to output file
-            Files.write(outputPath, processedLines);
-            
-            System.out.println("Output written succcessfully and stored as 'output.txt'");
+        }catch(NoSuchFileException e){
 
         }catch(IOException e){
-            System.err.println("Error! " + e.getMessage());
-            e.printStackTrace();
+            System.out.println("");
         }
 
 }
