@@ -1,5 +1,6 @@
-THIS IS CODVEDA!
-THIS IS BACK TO BASICS!
-WE ARE USING NIO.2 AND STREAMS.
-READING FILES AND WRITING TO THEM IN AN INTERNSHIP IS FUN.
-GOODBYE CODVEDIAN!
+--REPORT--
+Source File: C:\Users\acer\Documents\Ama Veda\FIleReadWrite\inputbefore.txt
+
+Total Lines: 7.0
+Total Words: 28.0
+Total Characters: 149.0

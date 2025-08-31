@@ -4,6 +4,7 @@ import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -36,13 +37,28 @@ public class App {
             }
 
             System.out.println("====Completed analyzing...generating report...====");
-            
+
+            //generating a list with custom report to summarize results
+            List<String> reportContent = Arrays.asList(
+                    "--REPORT--",
+                    "Source File: " + inputPath.toAbsolutePath(),
+                    "",
+                    "Total Lines: " + lineCount,
+                    "Total Words: " + wordCount,
+                    "Total Characters: " + charCount
+            );
+
+            //writing to file
+            Files.write(outputPath, reportContent);
+            System.out.println("Success! Written to: " + outputPath);
 
 
         }catch(NoSuchFileException e){
-
+            System.err.println("File not found!");
+            System.err.println("Details: "+ e.getFile());
         }catch(IOException e){
-            System.out.println("");
+            System.out.println("Unexpected I/O error");
+            e.printStackTrace();
         }
 
 }
