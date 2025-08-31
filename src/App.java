@@ -16,6 +16,13 @@ public class App {
         //reading file using a try-with-resources approach using a stream variable
         try(Stream<String> stream = Files.lines(inputPath)){
             
+            //streaming over text file conditionally using chain methods
+
+            List<String> processedLines = stream.map(String::trim)// removing trails
+                                          .filter(line -> !line.isEmpty())//removing blanks
+                                          .map(String::toUpperCase)//convert to uppercase
+                                          .collect(Collectors.toList());//collecting results into a list 
+
         }
 
 }
