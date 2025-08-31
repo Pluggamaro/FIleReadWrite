@@ -7,10 +7,16 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         
          // Defining the input and output file paths using the modern Path API
         Path inputPath = Paths.get("inputbefore.txt");
         Path outputPath = Paths.get("output.txt");
 
+        //reading file using a try-with-resources approach using a stream variable
+        try(Stream<String> stream = Files.lines(inputPath)){
+            
+        }
+
+}
 }
