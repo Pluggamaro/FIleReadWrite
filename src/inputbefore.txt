@@ -1,7 +1,0 @@
-This is Codveda!
-This is back to basics!
-
-We are using NIO.2 and Streams.
-Reading files and writing to them in an internship is fun.
-   
-goodbye Codvedian!
