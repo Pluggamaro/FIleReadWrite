@@ -23,6 +23,9 @@ public class App {
                                           .map(String::toUpperCase)//convert to uppercase
                                           .collect(Collectors.toList());//collecting results into a list 
 
+            //Writing result to output file
+            Files.write(outputPath, processedLines);                                        
+
         }
 
 }
