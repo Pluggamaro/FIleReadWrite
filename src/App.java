@@ -32,8 +32,12 @@ public class App {
 
                 //defining a regex to filter out blank spaces
                 String [] words = line.split("\\s+");
-                
+                wordCount += words.length;
             }
+
+            System.out.println("====Completed analyzing...generating report...====");
+            
+
 
         }catch(NoSuchFileException e){
 
