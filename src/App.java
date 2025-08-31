@@ -1,3 +1,4 @@
+import java.io.IO;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -24,8 +25,13 @@ public class App {
                                           .collect(Collectors.toList());//collecting results into a list 
 
             //Writing result to output file
-            Files.write(outputPath, processedLines);                                        
+            Files.write(outputPath, processedLines);
+            
+            System.out.println("Output written succcessfully and stored as 'output.txt'");
 
+        }catch(IOException e){
+            System.err.println("Error! " + e.getMessage());
+            e.printStackTrace();
         }
 
 }
