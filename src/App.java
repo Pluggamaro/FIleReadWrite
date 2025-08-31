@@ -19,6 +19,22 @@ public class App {
 
         try{
 
+            //read from file to list
+            List<String> lines = Files.readAllLines(inputPath);
+
+            //variables for storing counts
+            double lineCount = lines.size();
+            double wordCount = 0.0;
+            double charCount = 0.0;
+
+            for (String line : lines){
+                charCount += line.length();
+
+                //defining a regex to filter out blank spaces
+                String [] words = line.split("\\s+");
+                
+            }
+
         }catch(NoSuchFileException e){
 
         }catch(IOException e){
